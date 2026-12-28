@@ -17,7 +17,7 @@ $('#b-tools').onclick=()=>$('#ws').classList.toggle('noleft');
 function show(mode){
   const has=!!DOC.pdf;
   $('#view').hidden=!(mode==='view'&&has);$('#strip').hidden=!(mode==='view'&&has);$('#grid').hidden=!(mode==='grid'&&has);$('#list').hidden=mode!=='list';
-  $('#empty').hidden=mode==='list'||has;$('#zoomgrp').hidden=!(mode==='view'&&has);
+  $('#empty').hidden=mode==='list'||has;$('#zoomgrp').hidden=!(mode==='view'&&has);View.navBtns();
 }
 function select(id){
   const old=T[App.cur];if(old&&old.leave&&App.cur!==id)old.leave();

@@ -70,7 +70,16 @@ svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stro
 .view,.grid,.list{position:absolute;inset:0;overflow:auto}
 .view{padding:28px 24px 40px}
 .pw{position:relative;margin:0 auto 22px;background:#fff;box-shadow:0 1px 0 rgba(255,255,255,.04),0 14px 40px rgba(0,0,0,.55);border-radius:2px}
-.pw.cur{box-shadow:0 0 0 1px rgba(233,179,84,.35),0 14px 40px rgba(0,0,0,.55)}
+.view.single{display:flex;flex-direction:column}
+.view.single .pw{display:none}
+.view.single .pw.cur{display:block;margin:auto;flex:none}
+.view.single .pw.cur .pno{display:none}
+.navb{position:absolute;top:50%;transform:translateY(-50%);z-index:8;width:44px;height:64px;border-radius:12px;display:grid;place-items:center;color:var(--tx2);background:rgba(24,24,27,.72);border:1px solid var(--line2);backdrop-filter:blur(8px);opacity:.0;transition:opacity .2s}
+.navb svg.i{width:22px;height:22px}
+.stage:hover .navb{opacity:1}.navb:hover{color:var(--tx);background:rgba(40,40,45,.9)}
+#nav-p{left:14px}#nav-n{right:14px}
+@media (hover:none),(max-width:860px){.navb{opacity:1;width:36px;height:52px}}
+.view:not(.single) .pw.cur{box-shadow:0 0 0 1px rgba(233,179,84,.35),0 14px 40px rgba(0,0,0,.55)}
 .pw>canvas{position:absolute;inset:0;width:100%;height:100%;border-radius:2px}
 .pw .pno{position:absolute;top:0;inset-inline-end:calc(100% + 8px);font-size:11px;color:var(--tx3);font-variant-numeric:tabular-nums}
 svg.ov{position:absolute;inset:0;width:100%;height:100%;z-index:3;overflow:visible}
