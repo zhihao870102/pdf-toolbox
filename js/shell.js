@@ -76,7 +76,7 @@ const wel=$('#welcome');
 function closeWelcome(){wel.hidden=true}
 $('#w-close').onclick=closeWelcome;$('#w-open').onclick=pickOpen;
 const cache={};
-async function sample(s){if(!cache[s.f]){const r=await fetch('samples/'+encodeURIComponent(s.f));if(!r.ok)throw new Error('範例檔讀取失敗');cache[s.f]=new Uint8Array(await r.arrayBuffer())}return cache[s.f]}
+async function sample(s){if(!cache[s.f]){const r=await fetch('samples/'+encodeURIComponent(s.f)+'?v=4');if(!r.ok)throw new Error('範例檔讀取失敗');cache[s.f]=new Uint8Array(await r.arrayBuffer())}return cache[s.f]}
 async function openWelcome(){
   wel.hidden=false;
   $('#w-samples').innerHTML=SAMPLES.map((s,i)=>'<button class="ws1" data-i="'+i+'"><div class="wt"></div><b>'+esc(s.t)+'</b><small>'+esc(s.s)+'</small></button>').join('');

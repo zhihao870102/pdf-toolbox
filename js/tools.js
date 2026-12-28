@@ -153,7 +153,7 @@ function cloneCanvas(c){const n=document.createElement('canvas');n.width=c.width
   function overlay(P){
     if(!DOC.pdf)return '';const o=opt();if(P.i<o.from-1)return '';
     const N=o.start+(DOC.n-o.from),num=o.start+(P.i-o.from+1),t=FMT[o.f](num,N),w=measure(t,o.size,400),h=o.size*1.3,[x,y]=place(o,P.W,P.H,num,w,h);
-    return '<rect x="'+(x-3)+'" y="'+(y-2)+'" width="'+(w+6)+'" height="'+(h+4)+'" fill="none" stroke="#e9b354" stroke-width=".8" stroke-dasharray="3 2"/><text x="'+x+'" y="'+(y+o.size*1.02)+'" font-size="'+o.size+'" fill="#000" style="font-family:'+esc(FONT)+'">'+esc(t)+'</text>';
+    return '<rect x="'+(x-3)+'" y="'+(y-2)+'" width="'+(w+6)+'" height="'+(h+4)+'" fill="none" stroke="#b56f4b" stroke-width=".8" stroke-dasharray="3 2"/><text x="'+x+'" y="'+(y+o.size*1.02)+'" font-size="'+o.size+'" fill="#000" style="font-family:'+esc(FONT)+'">'+esc(t)+'</text>';
   }
   T.number={id:'number',group:'加工',name:'加頁碼',sub:'可跳過封面、中文格式',icon:'hash',stage:'view',btn:'加頁碼並下載',
     desc:'頁面上會即時預覽頁碼的位置。',overlay,
