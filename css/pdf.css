@@ -250,3 +250,4 @@ dialog.dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
 .etools kbd{background:var(--point);color:var(--ink);min-width:24px;text-align:center}
 .lbl,.sp.cur span{background:var(--point);color:var(--ink)}
 .sp.cur span{padding:2px 8px}
+@media (max-width:1200px){.etools button{gap:4px}.etools kbd{min-width:16px}}
