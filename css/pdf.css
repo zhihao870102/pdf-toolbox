@@ -121,7 +121,7 @@ svg.ov .m{cursor:pointer}
 .li .tn img{width:100%;height:100%;object-fit:cover}
 .li b{display:block;font-weight:500;overflow-wrap:anywhere}
 .li small{font-size:14px;color:var(--muted)}
-.li .rg{margin-top:var(--sp-1)}
+.li .rg{display:block;margin-top:var(--sp-1);width:100%;max-width:320px;height:var(--ctl-h);padding:0 var(--sp-1);border:1px solid var(--field);border-radius:var(--radius);background:var(--surface);color:var(--ink);font-size:16px}
 .li .ops{display:flex}
 
 /* 縮圖列 */
@@ -230,6 +230,7 @@ dialog.dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
   .grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));padding:var(--sp-2)}
   .list{padding:var(--sp-2)}
   .li{grid-template-columns:32px 48px minmax(0,1fr);gap:var(--sp-1)}
+  .li .tn{width:48px;height:62px}
   .li .ops{grid-column:1/-1;justify-content:flex-end}
   .strip{height:96px}.sp .sc,.sp canvas{height:56px}
   .right{border-left:0;border-top:1px solid var(--line)}
