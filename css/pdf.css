@@ -1,21 +1,20 @@
 /* pdf.css — PDF 工具箱專用樣式。只引用 site.css 的變數，不覆蓋共用元件 */
 
-/* 深色配色（2026-12-29 使用者指定，參考本嗓 Studio 截圖的深藍灰）。
-   只在這裡改寫 site.css 的色彩變數；site.css 本身維持四站共用的原樣。
-   對比：文字／背景 7.3:1、次要文字／背景 5.6:1、次要文字／輸入框底 4.6:1；選取底色上的說明改用主要文字色 */
+/* 本站配色：灰粉（莫蘭迪，淺底）。只改寫 site.css 的色彩變數。 */
 :root{
-  color-scheme:dark;
-  --paper:#45525A;   /* 背景 */
-  --surface:#525F67; /* 輸入框、次要按鈕底色 */
-  --ink:#EDF4F8;     /* 主要文字、重要框線 */
-  --muted:#D0D8DC;   /* 次要文字 */
-  --line:#5C6971;    /* 分隔線 */
-  --field:#85929A;   /* 輸入框框線 */
-  --selected:#5B6A71;/* 目前選取的項目 */
-  --accent:#CADBEB;  /* 連結、主要按鈕、焦點框 */
+  color-scheme:light;
+  --paper:#F8F6F5;   /* 背景 */
+  --surface:#FFFFFF; /* 輸入框、次要按鈕底色 */
+  --ink:#2E3133;     /* 主要文字 */
+  --muted:#505355;   /* 次要文字 */
+  --line:#DCD2CE;    /* 分隔線 */
+  --field:#8F7A74;   /* 輸入框框線 */
+  --selected:#EFE8E5;/* 目前選取的項目 */
+  --accent:#735852;  /* 連結、主要按鈕、焦點框 */
+  --side:#EFE8E5;    /* 側欄 */
+  --head:#D9CCC7;    /* 頁首、表頭 */
+  --point:#CBD5DB;   /* 點綴 */
 }
-.btn-primary{color:#233040}
-dialog.dlg::backdrop{background:#1F2A30;opacity:.6}
 
 html,body{height:100%}
 body{overflow:hidden}
@@ -240,3 +239,14 @@ dialog.dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
 }
 .btn svg.i,.btn-text svg.i{margin-right:var(--sp-1)}
 .ti[aria-current=true] small,.cl label.on small{color:var(--ink)}
+
+/* ── 色塊分區 ── */
+.site-hd{background:var(--head);border-bottom-color:var(--head)}
+.site-hd .t-aux{color:var(--ink)}
+.left,.bar,.strip,.phead,.pfoot{background:var(--side)}
+.ti[aria-current=true]{background:var(--accent);border-left-color:var(--accent)}
+.ti[aria-current=true] b,.ti[aria-current=true] small{color:var(--surface)}
+.etools button[aria-pressed=true],.seg button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.etools kbd{background:var(--point);color:var(--ink);min-width:24px;text-align:center}
+.lbl,.sp.cur span{background:var(--point);color:var(--ink)}
+.sp.cur span{padding:2px 8px}
