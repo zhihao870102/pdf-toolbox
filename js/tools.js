@@ -7,6 +7,9 @@ const T=App.TOOLS;
 const mctx=document.createElement('canvas').getContext('2d');
 const measure=(s,pt,w=500)=>{mctx.font=w+' '+pt+'px '+FONT;return mctx.measureText(s).width};
 
+/* 同名檔案加上 (2)、(3)，避免在 ZIP 裡互相覆蓋 */
+function zipOf(files){const z=new JSZip(),used={};files.forEach(([n,b])=>{const k=used[n]=(used[n]||0)+1;z.file(k>1?n.replace(/(\.[^.]+)$/,'('+k+')$1'):n,b)});return z}
+
 /* =============== 頁面整理 =============== */
 {
   const grid=$('#grid');const O={pages:[],hist:[],thumbs:{},ver:-1};
@@ -140,7 +143,7 @@ function cloneCanvas(c){const n=document.createElement('canvas');n.width=c.width
       const src=await libDoc(),base=stem(DOC.name),files=[];
       for(const [k,x] of g.entries()){status('分割中… '+(k+1)+' / '+g.length,'',k/g.length);const out=await PDFDocument.create();(await out.copyPages(src,x)).forEach(pg=>out.addPage(pg));files.push([base+'_p'+label(x).replace(/,/g,'_')+'.pdf',await out.save()])}
       if(files.length===1){status('');return result({name:files[0][0],data:files[0][1],pdf:true})}
-      status('打包 ZIP…');const z=new JSZip();files.forEach(([n,b])=>z.file(n,b));
+      status('打包 ZIP…');const z=zipOf(files);
       status('');result({name:base+'_分割.zip',data:await z.generateAsync({type:'blob'}),note:files.length+' 個檔案'});
     }};
 }
@@ -320,7 +323,7 @@ T.toimg={id:'toimg',group:'轉換',name:'轉圖片',sub:'PNG 或 JPG',icon:'phot
     needDoc();const idx=parsePages($('#p-r').value,DOC.n),jpg=segVal('p-fmt')==='jpg',dpi=+segVal('p-dpi'),base=stem(DOC.name),files=[];
     for(const [k,i] of idx.entries()){status('轉換中… '+(k+1)+' / '+idx.length,'',k/idx.length);const c=await renderPage(DOC.pdf,i+1,dpi/72);files.push([base+'_p'+String(i+1).padStart(3,'0')+(jpg?'.jpg':'.png'),await toBlob(c,jpg?'image/jpeg':'image/png',.9)]);c.width=c.height=0}
     if(files.length===1){status('');return result({name:files[0][0],data:files[0][1]})}
-    status('打包 ZIP…');const z=new JSZip();files.forEach(([n,b])=>z.file(n,b));status('');result({name:base+'_圖片.zip',data:await z.generateAsync({type:'blob'}),note:files.length+' 張'});
+    status('打包 ZIP…');const z=zipOf(files);status('');result({name:base+'_圖片.zip',data:await z.generateAsync({type:'blob'}),note:files.length+' 張'});
   }};
 
 /* =============== 圖片轉 PDF =============== */
