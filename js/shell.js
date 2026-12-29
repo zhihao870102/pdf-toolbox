@@ -83,7 +83,7 @@ $('#samples').innerHTML='沒有手邊的檔案？用範例檔試試（內容皆�
 $('#samples').addEventListener('click',async e=>{
   const b=e.target.closest('[data-i]');if(!b)return;const s=SAMPLES[b.dataset.i];
   status('讀取範例檔');
-  try{const r=await fetch('samples/'+encodeURIComponent(s.f)+'?v=9');if(!r.ok)throw new Error('範例檔下載失敗，請檢查網路後再試。');select(s.tool);await openFile(new Uint8Array(await r.arrayBuffer()),s.f)}
+  try{const r=await fetch('samples/'+encodeURIComponent(s.f)+'?v=10');if(!r.ok)throw new Error('範例檔下載失敗，請檢查網路後再試。');select(s.tool);await openFile(new Uint8Array(await r.arrayBuffer()),s.f)}
   catch(e){status(e.message,'err')}
 });
 
