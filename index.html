@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=6">
-<link rel="stylesheet" href="css/pdf.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=8">
+<link rel="stylesheet" href="css/pdf.css?v=8">
 </head>
 <body>
 <div id="app">
@@ -25,6 +25,12 @@
 
 <main class="ws" id="ws">
   <aside class="left" id="left">
+    <div class="filebox">
+      <div class="lhead">檔案</div>
+      <p class="fname" id="docname">尚未選擇檔案</p>
+      <p class="t-aux" id="docmeta">PDF 或圖片，可一次選多個</p>
+      <button class="btn" id="b-open">選擇 PDF</button>
+    </div>
     <h2 class="lhead">功能</h2>
     <nav id="toollist" aria-label="功能"></nav>
     <label class="toolsel"><span class="t-aux">功能</span><select class="inp" id="toolsel" aria-label="選擇功能"></select></label>
@@ -32,20 +38,18 @@
   </aside>
 
   <section class="center">
-    <div class="bar" id="bar">
-      <button class="btn" id="b-open">選擇 PDF</button>
-      <span class="docinfo t-aux" id="docinfo">尚未選擇檔案</span>
+    <div class="bar" id="bar" hidden>
       <div class="grp" id="zoomgrp" hidden>
         <button class="btn ib" id="z-out" data-ic="minus" title="縮小" aria-label="縮小"></button>
         <button class="btn zv" id="z-val" title="切換符合寬度／整頁">100%</button>
         <button class="btn ib" id="z-in" data-ic="plus" title="放大" aria-label="放大"></button>
         <button class="btn" id="b-mode" title="切換單頁／連續捲動">連續捲動</button>
         <span class="pg"><input class="inp" id="pg-in" type="number" min="1" value="1" aria-label="頁碼"><span id="pg-n">/ 1</span></span>
-        <span class="search"><input class="inp" id="q" type="search" placeholder="搜尋文字" aria-label="搜尋文字"><button class="btn ib" id="q-p" data-ic="up" aria-label="上一個"></button><button class="btn ib" id="q-n" data-ic="down" aria-label="下一個"></button><span class="t-aux" id="q-c"></span></span>
+        <span class="search"><input class="inp" id="q" type="search" placeholder="搜尋文字" aria-label="搜尋文字"><button class="btn ib" id="q-p" data-ic="up" aria-label="上一個" title="上一個（Shift+Enter）" hidden></button><button class="btn ib" id="q-n" data-ic="down" aria-label="下一個" title="下一個（Enter）" hidden></button><span class="t-aux" id="q-c"></span></span>
       </div>
       <div class="grp" id="undogrp" hidden>
-        <button class="btn" id="b-undo" title="Ctrl+Z">復原</button>
-        <button class="btn" id="b-redo" title="Ctrl+Y">重做</button>
+        <button class="btn ib" id="b-undo" data-ic="undo" title="復原（Ctrl+Z）" aria-label="復原"></button>
+        <button class="btn ib" id="b-redo" data-ic="redo" title="重做（Ctrl+Y）" aria-label="重做"></button>
       </div>
     </div>
 
@@ -61,7 +65,6 @@
       <div class="list" id="list" hidden></div>
       <button class="btn navb ib" id="nav-p" data-ic="left" aria-label="上一頁" title="上一頁（←）" hidden></button>
       <button class="btn navb ib" id="nav-n" data-ic="right" aria-label="下一頁" title="下一頁（→）" hidden></button>
-      <div class="hint t-aux" id="hint" hidden></div>
       <div class="dropcover" id="dropcover"><span>放開以開啟檔案</span></div>
     </div>
 
@@ -89,11 +92,11 @@
 <script src="lib/pdf.min.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/Sortable.min.js"></script>
-<script src="js/core.js?v=6"></script>
-<script src="js/view.js?v=6"></script>
-<script src="js/edit.js?v=6"></script>
-<script src="js/redact.js?v=6"></script>
-<script src="js/tools.js?v=6"></script>
-<script src="js/shell.js?v=6"></script>
+<script src="js/core.js?v=8"></script>
+<script src="js/view.js?v=8"></script>
+<script src="js/edit.js?v=8"></script>
+<script src="js/redact.js?v=8"></script>
+<script src="js/tools.js?v=8"></script>
+<script src="js/shell.js?v=8"></script>
 </body>
 </html>

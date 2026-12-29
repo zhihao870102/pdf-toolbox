@@ -9,7 +9,7 @@ const tool=()=>App.TOOLS[App.cur]||{};
 
 /* ---------- 開檔 ---------- */
 on('doc',async()=>{
-  V.hits=[];V.hi=-1;V.md=null;$('#q').value='';$('#q-c').textContent='';
+  V.hits=[];V.hi=-1;V.md=null;$('#q').value='';$('#q-c').textContent='';$('#q-p').hidden=$('#q-n').hidden=true;
   const pages=[];for(let i=1;i<=DOC.n;i++){const pg=await DOC.pdf.getPage(i),vp=pg.getViewport({scale:1});pages.push({i:i-1,W:vp.width,H:vp.height,pg})}
   V.pages=pages;V.cur=0;build();applyMode();fit(V.fit,true);buildStrip();
   $('#pg-n').textContent='/ '+DOC.n;$('#pg-in').max=DOC.n;$('#pg-in').value=1;
@@ -125,14 +125,14 @@ const tmp=P=>$('.tmp',P.svg);
 /* ---------- 搜尋 ---------- */
 let lastQ='';
 async function search(){
-  const q=$('#q').value.trim();lastQ=q;V.hits=[];V.hi=-1;$('#q-c').textContent='';
+  const q=$('#q').value.trim();lastQ=q;V.hits=[];V.hi=-1;$('#q-c').textContent='';$('#q-p').hidden=$('#q-n').hidden=true;
   if(!q||!DOC.pdf){drawAll();return}
   $('#q-c').textContent='搜尋中…';
   try{const d=await mdoc();for(let i=0;i<V.pages.length;i++)for(const quads of d.loadPage(i).search(q)){
     const xs=[],ys=[];for(const Q of quads)for(let k=0;k<8;k+=2){xs.push(Q[k]);ys.push(Q[k+1])}
     V.hits.push({p:i,b:[Math.min(...xs),Math.min(...ys),Math.max(...xs),Math.max(...ys)]})}}
   catch(e){$('#q-c').textContent='';App.toast(e.message);return}
-  drawAll();if(!V.hits.length){$('#q-c').textContent='找不到';return}
+  drawAll();$('#q-p').hidden=$('#q-n').hidden=V.hits.length<2;if(!V.hits.length){$('#q-c').textContent='找不到';return}
   hit(Math.max(0,V.hits.findIndex(h=>h.p>=V.cur)));
 }
 function hit(k){

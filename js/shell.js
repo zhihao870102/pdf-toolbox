@@ -7,16 +7,17 @@ const GROUPS=['檢視','頁面','加工','轉換'];
 const stage=$('#stage');
 
 let hintT=0;
-App.hint=(t,ms=6000)=>{const h=$('#hint');h.textContent=t||'';h.hidden=!t||!DOC.pdf;clearTimeout(hintT);if(t&&ms)hintT=setTimeout(()=>h.hidden=true,ms)};
+App.hint=()=>{};
 App.idle=()=>{
   const t=T[App.cur];if(!t)return;
+  $('#b-run').disabled=t.needDoc!==false&&!DOC.pdf;
   if(t.needDoc!==false&&!DOC.pdf)state('empty','尚未選擇檔案','先在中間選擇 PDF，或把檔案拖曳進來。');
   else if(t.stage==='list')state('empty','尚未開始','加入檔案、排好順序後，按「'+t.btn+'」。');
   else state('empty','尚未開始','設定好後按「'+t.btn+'」，完成後會自動下載。');
 };
 
 /* ---------- 功能清單（桌機文字清單、手機下拉選單） ---------- */
-$('#toollist').innerHTML=GROUPS.map(g=>'<div class="tg">'+g+'</div>'+ORDER.filter(id=>T[id].group===g).map(id=>'<button class="ti" data-t="'+id+'"><b>'+esc(T[id].name)+'</b><small>'+esc(T[id].sub)+'</small></button>').join('')).join('');
+$('#toollist').innerHTML=GROUPS.map(g=>'<div class="tg">'+g+'</div>'+ORDER.filter(id=>T[id].group===g).map(id=>'<button class="ti" data-t="'+id+'" title="'+esc(T[id].sub)+'"><b>'+esc(T[id].name)+'</b><small>'+esc(T[id].sub)+'</small></button>').join('')).join('');
 $('#toolsel').innerHTML=GROUPS.map(g=>'<optgroup label="'+g+'">'+ORDER.filter(id=>T[id].group===g).map(id=>'<option value="'+id+'">'+esc(T[id].name)+'</option>').join('')+'</optgroup>').join('');
 $('#toollist').addEventListener('click',e=>{const b=e.target.closest('.ti');if(b)select(b.dataset.t)});
 $('#toolsel').addEventListener('change',e=>select(e.target.value));
@@ -24,7 +25,7 @@ $('#toolsel').addEventListener('change',e=>select(e.target.value));
 function show(mode){
   const has=!!DOC.pdf;
   $('#view').hidden=!(mode==='view'&&has);$('#strip').hidden=!(mode==='view'&&has);$('#grid').hidden=!(mode==='grid'&&has);$('#list').hidden=mode!=='list';
-  $('#empty').hidden=mode==='list'||has;$('#zoomgrp').hidden=!(mode==='view'&&has);View.navBtns();
+  $('#empty').hidden=mode==='list'||has;$('#zoomgrp').hidden=!(mode==='view'&&has);$('#bar').hidden=!(mode==='view'&&has);View.navBtns();
 }
 function select(id){
   const old=T[App.cur];if(old&&old.leave&&App.cur!==id)old.leave();
@@ -61,7 +62,7 @@ async function openFile(file,name,force){
 }
 App.openFile=openFile;
 on('doc',()=>{
-  $('#docinfo').textContent=DOC.name+'　'+DOC.n+' 頁　'+fmt(DOC.bytes.length);$('#docinfo').title=DOC.name;
+  $('#docname').textContent=DOC.name;$('#docname').title=DOC.name;$('#docmeta').textContent=DOC.n+' 頁・'+fmt(DOC.bytes.length);$('#b-open').textContent='更換檔案';
   if(T[App.cur].stage==='list')select('edit');else select(App.cur);
   maybeTour();
 });
@@ -82,14 +83,15 @@ $('#samples').innerHTML='沒有手邊的檔案？用範例檔試試（內容皆�
 $('#samples').addEventListener('click',async e=>{
   const b=e.target.closest('[data-i]');if(!b)return;const s=SAMPLES[b.dataset.i];
   status('讀取範例檔');
-  try{const r=await fetch('samples/'+encodeURIComponent(s.f)+'?v=6');if(!r.ok)throw new Error('範例檔下載失敗，請檢查網路後再試。');select(s.tool);await openFile(new Uint8Array(await r.arrayBuffer()),s.f)}
+  try{const r=await fetch('samples/'+encodeURIComponent(s.f)+'?v=8');if(!r.ok)throw new Error('範例檔下載失敗，請檢查網路後再試。');select(s.tool);await openFile(new Uint8Array(await r.arrayBuffer()),s.f)}
   catch(e){status(e.message,'err')}
 });
 
 /* ---------- 使用教學 ---------- */
 const STEPS=[
   ['#toollist','左邊是所有功能。點一下就切換，同一份 PDF 可以接著用不同功能處理。','#toolsel'],
-  ['#bar','這裡可以換檔案、縮放、切換單頁或連續捲動、跳頁和搜尋文字。'],
+  ['.filebox','這裡選擇或更換檔案，也會顯示檔名、頁數和大小。'],
+  ['#bar','這裡可以縮放、切換單頁或連續捲動、跳頁和搜尋文字。'],
   ['#stage','中間是頁面。浮水印、頁碼、個資遮罩會直接畫在頁面上預覽；也可以把檔案拖曳進來。'],
   ['#strip','下方縮圖列可以換頁，也可以用鍵盤左右鍵。'],
   ['#right','右邊調整目前功能的設定。編輯時，標註和改字的工具也在這裡。'],

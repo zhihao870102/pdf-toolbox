@@ -6,30 +6,41 @@ body{overflow:hidden}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
 
 /* ── 三欄工作區 ── */
-.ws{display:grid;grid-template-columns:240px minmax(0,1fr) 320px;min-height:0}
+.ws{display:grid;grid-template-columns:224px minmax(0,1fr) 304px;min-height:0}
+@media (min-width:1500px){.ws{grid-template-columns:240px minmax(0,1fr) 320px}}
 .left{border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.filebox{padding:0 var(--sp-2) var(--sp-2);border-bottom:1px solid var(--line)}
+.filebox .lhead{padding-left:0}
+.filebox .fname{margin:var(--sp-1) 0 0;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.filebox .t-aux{margin:0 0 var(--sp-1)}
+.filebox .btn{width:100%}
 .lhead{font-family:var(--font-body);font-size:14px;font-weight:400;color:var(--muted);margin:0;padding:var(--sp-2) var(--sp-2) 0}
-#toollist{flex:1;overflow:auto;padding:0 0 var(--sp-2)}
-.tg{font-size:14px;color:var(--muted);padding:var(--sp-2) var(--sp-2) 0}
+#toollist{flex:1;overflow:auto;padding:0 0 var(--sp-1)}
+.tg{font-size:14px;color:var(--muted);padding:var(--sp-1) var(--sp-2) 0}
 .ti{display:block;width:100%;min-height:var(--ctl-h);padding:var(--sp-1) var(--sp-2);border:0;border-left:2px solid transparent;background:none;text-align:left;cursor:pointer;color:var(--ink)}
-.ti b{display:block;font-weight:400;font-size:15px}
-.ti small{display:block;font-size:14px;line-height:1.45;color:var(--muted)}
+.ti b{display:block;font-weight:400;font-size:15px;line-height:28px}
+.ti small{display:none;font-size:14px;line-height:1.45;color:var(--muted)}
 .ti:hover b{text-decoration:underline;text-underline-offset:3px}
 .ti[aria-current=true]{background:var(--selected);border-left-color:var(--accent)}
 .ti[aria-current=true] b{font-weight:500}
+.ti[aria-current=true] small{display:block}
 .toolsel{display:none}
 .lfoot{border-top:1px solid var(--line);padding:0 var(--sp-2)}
 
-.center{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.center{display:flex;flex-direction:column;min-height:0}
+.center>.stage{flex:1 1 0}
+.center>.bar,.center>.strip{flex:none}
 .bar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);padding:var(--sp-1) var(--sp-2);border-bottom:1px solid var(--line)}
+.bar[hidden]{display:none}
+#undogrp{margin-left:auto}
 .bar .grp{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1)}
-.docinfo{flex:1 1 200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .btn.ib{width:var(--ctl-h);padding:0}
-.btn.zv{min-width:72px;padding:0 var(--sp-1);font-variant-numeric:tabular-nums}
+.btn.zv{min-width:64px;padding:0 var(--sp-1);font-variant-numeric:tabular-nums}
 .pg{display:inline-flex;align-items:center;gap:var(--sp-1);color:var(--muted);white-space:nowrap}
 .pg .inp{width:64px;text-align:center;font-variant-numeric:tabular-nums}
 .search{display:inline-flex;align-items:center;gap:var(--sp-1)}
-.search .inp{width:160px}
+.search .inp{width:140px}
+#q-p[hidden],#q-n[hidden]{display:none}
 #q-c{white-space:nowrap;font-variant-numeric:tabular-nums}
 
 /* ── 頁面區 ── */
@@ -66,7 +77,6 @@ svg.ov .m{cursor:pointer}
 .samples .btn-text{margin-right:var(--sp-2)}
 .navb{position:absolute;top:50%;transform:translateY(-50%);z-index:8}
 #nav-p{left:var(--sp-2)}#nav-n{right:var(--sp-2)}
-.hint{position:absolute;left:var(--sp-2);bottom:var(--sp-2);z-index:10;max-width:calc(100% - 32px);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:var(--sp-1) var(--sp-2)}
 .dropcover{position:absolute;inset:var(--sp-2);border:2px dashed var(--accent);border-radius:var(--radius);background:var(--selected);display:none;align-items:center;justify-content:center;font-size:16px;color:var(--accent);z-index:20;pointer-events:none}
 .stage.drag .dropcover{display:flex}
 
@@ -189,10 +199,11 @@ dialog.dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
   #app{height:auto;min-height:100dvh;grid-template-rows:auto auto}
   .ws{grid-template-columns:minmax(0,1fr)}
   .left{border-right:0;border-bottom:1px solid var(--line);padding:var(--sp-2)}
-  .lhead,#toollist{display:none}
+  #toollist,.left>.lhead{display:none}
+  .filebox{padding:0 0 var(--sp-2);margin-bottom:var(--sp-2)}
   .toolsel{display:grid;gap:var(--sp-1)}
   .lfoot{border-top:0;padding:0}
-  .center{grid-template-rows:auto 64vh auto}
+  .center>.stage{flex:none;height:64vh}
   .bar{padding:var(--sp-1) var(--sp-2)}
   .search .inp{width:120px}
   .view{padding:var(--sp-2)}
