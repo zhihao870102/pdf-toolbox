@@ -191,7 +191,7 @@ function cloneCanvas(c){const n=document.createElement('canvas');n.width=c.width
   T.watermark={id:'watermark',group:'加工',name:'浮水印',sub:'文字、透明度、角度',icon:'drop',stage:'view',btn:'加浮水印並下載',
     desc:'調整時頁面會即時預覽。',overlay,
     panel:()=>UI.sec('文字',UI.fld('內容（可換行）','<textarea id="w-text" rows="2">僅供參考</textarea>')+'<div class="swatches" id="w-sw">'+COLORS.map(c=>'<button type="button" style="background:'+c+'" data-c="'+c+'" aria-pressed="'+(c===color)+'" aria-label="顏色"></button>').join('')+'<input type="color" id="w-cc" value="'+color+'" aria-label="自訂顏色"></div>')
-      +UI.sec('外觀',UI.slider('w-size','字級',12,200,64,1,'')+UI.slider('w-op','透明度',5,100,22,1,'%')+UI.slider('w-ang','角度',-90,90,45,1,'°'),'w')
+      +UI.sec('外觀',UI.slider('w-size','字級',12,200,64,1,'')+UI.slider('w-op','不透明度',5,100,22,1,'%')+UI.slider('w-ang','角度',-90,90,45,1,'°'),'w')
       +UI.sec('排列',UI.seg('w-mode',[['c','頁面中央'],['t','滿版平鋪']],'c')),
     mount(el){
       wire(el,i=>{if(i.id==='w-cc')setC(i.value);View.drawAll()});
