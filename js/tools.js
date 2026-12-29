@@ -128,7 +128,7 @@ function cloneCanvas(c){const n=document.createElement('canvas');n.width=c.width
   function preview(){
     const el=$('#s-prev');if(!el)return;$('#s-nw').hidden=segVal('s-mode')!=='n';$('#s-rw').hidden=segVal('s-mode')!=='r';
     if(!DOC.pdf){el.textContent='';return}
-    try{const g=groups();el.innerHTML='會分成 <b>'+g.length+'</b> 份：'+esc(g.slice(0,8).map(label).join('、'))+(g.length>8?'…':'')}catch(e){el.textContent=e.message}
+    try{const g=groups();if(!g.length){el.textContent='輸入範圍後，這裡會顯示分成幾份。';return}el.innerHTML='會分成 <b>'+g.length+'</b> 份：'+esc(g.slice(0,8).map(label).join('、'))+(g.length>8?'…':'')}catch(e){el.textContent=e.message}
   }
   T.split={id:'split',group:'頁面',name:'分割',sub:'拆成好幾份',icon:'scissors',stage:'view',btn:'分割並下載',
     desc:'把一個 PDF 拆成多份，兩份以上會打包成 ZIP。',
