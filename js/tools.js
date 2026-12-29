@@ -88,12 +88,13 @@ function cloneCanvas(c){const n=document.createElement('canvas');n.width=c.width
 {
   const L=fileList('pdf');L.tool='merge';
   L.add=async files=>{
+    const bad=[];
     for(const file of files){
       status('讀取「'+file.name+'」…');
       try{const bytes=new Uint8Array(await file.arrayBuffer()),doc=await libDoc(bytes,file.name,null);L.files.push({id:++L.id,name:file.name,bytes,doc,n:doc.getPageCount(),range:''});L.draw()}
-      catch(e){status(e.message,'err');return}
+      catch(e){console.warn(e);bad.push('「'+file.name+'」（'+(e.message==='已取消。'?'沒有輸入密碼':'檔案可能損壞或不是 PDF')+'）')}
     }
-    status('');
+    if(bad.length)status('沒有加入：'+bad.join('、')+'。'+(bad.length<files.length?'其他檔案已加入清單。':'請重新選擇檔案。'),'err');else status('');
   };
   L.onchange=()=>{const el=$('#m-sum');if(el)el.innerHTML='<span>檔案 <b>'+L.files.length+'</b></span><span>頁數 <b>'+L.files.reduce((a,f)=>a+f.n,0)+'</b></span>'};
   let seeded=-1;
