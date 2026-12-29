@@ -71,9 +71,8 @@ $('#b-undo').onclick=()=>restore(E.hist,E.fut);$('#b-redo').onclick=()=>restore(
 /* ---------- 工具切換 ---------- */
 function setTool(t){
   E.tool=t;setPE(PE[t]);$$('#etools [data-tool]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tool===t));
-  App.hint(HINT[t]);if(t!=='sel')select(null);syncPanel();
+  App.hint(HINT[t]);const h=$('#e-hint');if(h)h.textContent=HINT[t];if(t!=='sel')select(null);syncPanel();
 }
-$('#etools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool)});
 document.addEventListener('keydown',e=>{
   if(App.cur!=='edit'||!DOC.pdf||e.target.closest('input,textarea,select,dialog'))return;
   const k=e.key.toLowerCase();
@@ -183,13 +182,16 @@ async function fixLine(P,x,y){
 
 /* ---------- 右側面板 ---------- */
 const NAME={hl:'螢光',ul:'底線',so:'刪除線',ink:'手繪',rect:'方框',arrow:'箭頭',white:'塗白',text:'文字',note:'便利貼',img:'圖片',fix:'改字'};
+const TOOLS=[['sel','cursor','選取','V'],['hl','marker','螢光','H'],['ul','underline','底線','U'],['so','strike','刪除線','S'],['ink','pen','手繪','P'],['rect','square','方框','R'],['arrow','arrow','箭頭','A'],['white','eraser','塗白','W'],['text','type','文字','T'],['note','note','便利貼','N'],['img','image','圖片','I'],['fix','fix','改字','E']];
 function panel(){
-  return UI.sec('樣式','<div class="swatches" id="e-sw">'+COLORS.map(c=>'<button type="button" style="background:'+c+'" data-c="'+c+'" aria-label="顏色 '+c+'" aria-pressed="'+(c===E.color)+'"></button>').join('')+'<input type="color" id="e-cc" value="'+E.color+'" aria-label="自訂顏色"></div><div style="height:10px"></div>'
+  return UI.sec('工具','<div class="etools" id="etools">'+TOOLS.map(([t,ic,n,k])=>'<button type="button" data-tool="'+t+'" aria-pressed="'+(t===E.tool)+'" title="'+esc(HINT[t])+'">'+icon(ic)+n+'<kbd>'+k+'</kbd></button>').join('')+'</div><p class="note" id="e-hint">'+esc(HINT[E.tool])+'</p>')
+    +UI.sec('樣式','<div class="swatches" id="e-sw">'+COLORS.map(c=>'<button type="button" style="background:'+c+'" data-c="'+c+'" aria-label="顏色 '+c+'" aria-pressed="'+(c===E.color)+'"></button>').join('')+'<input type="color" id="e-cc" value="'+E.color+'" aria-label="自訂顏色"></div><div style="height:10px"></div>'
     +UI.slider('e-lw','線條粗細',1,8,E.lw,1,'')+UI.slider('e-fs','文字字級',6,48,E.fs,1,''))
     +UI.sec('已加上的項目','<div id="e-list"></div>')
-    +UI.sec('說明','<p class="note" style="margin:0">「塗白」和「改字」存檔時會把底下原本的內容真正刪掉。標註（螢光、手繪、方框、便利貼）是一般 PDF 註解，別的軟體也能看到和修改。<br><br>快速鍵：V 選取、H 螢光、P 手繪、R 方框、T 文字、E 改字，Ctrl+Z 復原。</p>');
+    +UI.sec('說明','<p class="note" style="margin:0">「塗白」和「改字」存檔時會把底下原本的內容真正刪掉。標註（螢光、手繪、方框、便利貼）是一般 PDF 註解，別的軟體也能看到和修改。<br><br>工具旁的字母是快速鍵；Ctrl+Z 復原、Delete 刪除選取的物件。</p>');
 }
 function mount(el){
+  $('#etools').addEventListener('click',e=>{const b=e.target.closest('[data-tool]');if(b)setTool(b.dataset.tool)});
   wire(el,i=>{
     if(i.id==='e-lw'){E.lw=+i.value;const it=E.sel&&find(E.sel);if(it&&('w' in it||'lw' in it)){push();if('w' in it&&it.t!=='img')it.w=E.lw;if('lw' in it)it.lw=E.lw;drawP(it.p)}}
     else if(i.id==='e-fs'){E.fs=+i.value;const it=E.sel&&find(E.sel);if(it&&'s' in it){push();it.s=E.fs;drawP(it.p)}}
@@ -206,7 +208,7 @@ function mount(el){
 function setColor(c){E.color=c;$$('#e-sw [data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c));const it=E.sel&&find(E.sel);if(it&&'c' in it&&it.t!=='white'){push();it.c=c;drawP(it.p)}}
 function syncPanel(){
   const el=$('#e-list');if(!el)return;
-  el.innerHTML=E.items.length?'<div class="cl">'+E.items.map(it=>'<label data-id="'+it.id+'" style="grid-template-columns:minmax(0,1fr) auto;'+(E.sel===it.id?'border-color:var(--acc)':'')+'"><span>'+esc(NAME[it.t]||it.t)+(it.text?'：'+esc(it.text.slice(0,18)):'')+'<small>第 '+(it.p+1)+' 頁</small></span><button type="button" class="tbtn sm" data-del aria-label="刪除">'+icon('trash')+'</button></label>').join('')+'</div>':'<p class="note" style="margin:0">還沒有任何修改。從上方工具列選一個工具開始。</p>';
+  el.innerHTML=E.items.length?'<div class="cl">'+E.items.map(it=>'<label data-id="'+it.id+'" class="'+(E.sel===it.id?'on':'')+'" style="grid-template-columns:minmax(0,1fr) auto"><span>'+esc(NAME[it.t]||it.t)+(it.text?'：'+esc(it.text.slice(0,18)):'')+'<small>第 '+(it.p+1)+' 頁</small></span><button type="button" class="tbtn sm" data-del aria-label="刪除">'+icon('trash')+'</button></label>').join('')+'</div>':'<p class="note" style="margin:0">還沒有任何修改。</p>';
 }
 
 /* ---------- 存檔 ---------- */
@@ -258,8 +260,8 @@ async function run(){
 on('doc',()=>{E.items=[];E.hist=[];E.fut=[];E.sel=null;E.lines={};changed()});
 App.pendingEdits=()=>E.items.length;
 App.TOOLS.edit={id:'edit',group:'檢視',name:'檢視與編輯',sub:'標註、改字、塗白',icon:'eye',stage:'view',btn:'儲存並下載',
-  desc:'從上方工具列選工具：螢光、手繪、方框、文字、改字…',panel,mount,overlay,down,move,up,dbl,
-  enter(){$('#etools').hidden=false;$('#undogrp').hidden=false;setTool(E.tool);changed()},
-  leave(){$('#etools').hidden=true;$('#undogrp').hidden=true;select(null);App.hint('')},
+  desc:'在右側選工具，直接在頁面上標註、塗白或改字。',panel,mount,overlay,down,move,up,dbl,
+  enter(){$('#undogrp').hidden=!DOC.pdf;setTool(E.tool);changed()},
+  leave(){$('#undogrp').hidden=true;select(null);App.hint('')},
   run};
 })();

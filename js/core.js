@@ -84,7 +84,7 @@ const emit=(t,d)=>bus.dispatchEvent(new CustomEvent(t,{detail:d}));
 /* ---------- 對話框、提示 ---------- */
 const dlg=$('#dlg');
 function ask(title,html,{ok='確定',focus}={}){
-  $('h3',dlg).textContent=title;$('.body',dlg).innerHTML=html;$('.acts .primary',dlg).textContent=ok;dlg.returnValue='';hydrate(dlg);
+  $('h2',dlg).textContent=title;$('.body',dlg).innerHTML=html;$('.acts .btn-primary',dlg).textContent=ok;dlg.returnValue='';hydrate(dlg);
   return new Promise(res=>{
     dlg.addEventListener('close',function h(){dlg.removeEventListener('close',h);res(dlg.returnValue==='ok'?$('.body',dlg):null)});
     dlg.showModal();const f=focus?$(focus,dlg):$('input,textarea',dlg);if(f)f.focus();
@@ -105,22 +105,24 @@ function download(name,data){
   setTimeout(()=>URL.revokeObjectURL(a.href),120000);
 }
 
-/* ---------- 右下狀態與結果 ---------- */
+/* ---------- 四種狀態：尚無資料、處理中、完成、錯誤 ---------- */
+function state(s,title,detail='',extra=''){const el=$('#state');el.dataset.s=s;el.innerHTML='<b>'+esc(title)+'</b>'+(detail?'<span class="t-aux">'+esc(detail)+'</span>':'')+extra}
 function status(t,kind='',pct){
-  const el=$('#status');el.className='status'+(kind?' '+kind:'');
-  el.innerHTML=t?esc(t)+(pct!=null?'<div class="bar"><i style="width:'+Math.round(pct*100)+'%"></i></div>':''):'';
+  if(!t){App.idle&&App.idle();return}
+  if(kind==='err')state('error','無法完成',t);
+  else state('busy','處理中',t,pct!=null?'<div class="prog"><i style="width:'+Math.round(pct*100)+'%"></i></div>':'');
 }
+let last=null;
 function result({name,data,note='',pdf}){
-  const el=$('#result'),size=data instanceof Blob?data.size:data.byteLength;
-  el.hidden=false;
-  el.innerHTML='<div class="rt">'+icon('check')+'<div><b>'+esc(name)+'</b><small>'+fmt(size)+(note?'　'+esc(note):'')+'</small></div></div><div class="btns"><button class="btn2" data-r="dl">'+icon('download')+'再下載一次</button>'+(pdf?'<button class="btn2" data-r="open">在工作區開啟</button>':'')+'</div>';
-  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.r==='dl')download(name,data);else App.openFile(data.slice(),name,true)};
+  const size=data instanceof Blob?data.size:data.byteLength;last={name,data};
+  state('done','完成','','<span class="fname">'+esc(name)+'</span><span class="t-aux">'+fmt(size)+(note?'，'+esc(note):'')+'。已開始下載；沒看到的話按「再下載一次」。</span><div class="btns"><button class="btn" data-r="dl">再下載一次</button>'+(pdf?'<button class="btn" data-r="open">在工作區開啟結果</button>':'')+'</div>');
   download(name,data);
 }
-function clearResult(){$('#result').hidden=true;status('')}
+$('#state').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(!b||!last)return;if(b.dataset.r==='dl')download(last.name,last.data);else App.openFile(last.data.slice(),last.name,true)});
+function clearResult(){App.idle&&App.idle()}
 async function busy(fn){
-  const b=$('#b-run');if(b.disabled)return;b.disabled=true;$('#result').hidden=true;
-  try{await fn()}catch(e){console.error(e);status(e.message||String(e),'err')}finally{b.disabled=false}
+  const b=$('#b-run');if(b.disabled)return;b.disabled=true;state('busy','處理中','準備中');
+  try{await fn();if($('#state').dataset.s==='busy')App.idle&&App.idle()}catch(e){console.error(e);status(e.message||String(e),'err')}finally{b.disabled=false}
 }
 
 /* ---------- 目前的文件 ---------- */
@@ -214,6 +216,6 @@ function wire(root,onChange){
 const segVal=id=>$('#'+id).dataset.val;
 function setSeg(id,v){const s=$('#'+id);s.dataset.val=v;$$('button',s).forEach(x=>x.setAttribute('aria-pressed',x.dataset.v===v))}
 
-return {$,$$,esc,fmt,stem,clean,MM,FONT,sleep,icon,hydrate,LIB,loadScript,mu,tess,on,emit,ask,askPassword,toast,download,status,result,clearResult,busy,
+return {$,$$,esc,fmt,stem,clean,MM,FONT,sleep,icon,hydrate,LIB,loadScript,mu,tess,on,emit,ask,askPassword,toast,download,state,status,result,clearResult,busy,
   DOC,openPdf,openBytes,muOpen,libDoc,needDoc,renderPage,toBlob,parsePages,rotOf,vsize,drawVisual,textPng,UI,wire,segVal,setSeg,TOOLS:{}};
 })();

@@ -2,125 +2,98 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PDF 工具箱</title>
-<meta name="description" content="在瀏覽器裡處理 PDF：檢視與編輯、個資遮罩、頁面整理、合併、分割、頁碼、浮水印、密碼、壓縮、文字辨識、轉 Word、轉圖片。檔案不會上傳。">
-<meta name="theme-color" content="#f6f2ea">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23f3d3a8'/%3E%3Cstop offset='1' stop-color='%238e4b2f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='%23f6f2ea'/%3E%3Ccircle cx='16' cy='16' r='9' fill='url(%23g)'/%3E%3C/svg%3E">
+<meta name="description" content="在瀏覽器裡處理 PDF：檢視與編輯、個資遮罩、頁面整理、合併、分割、頁碼、浮水印、密碼、壓縮、文字辨識、轉 Word、轉圖片。檔案在瀏覽器裡處理，不會上傳。">
+<meta name="theme-color" content="#F3F4F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='7' y='4' width='18' height='24' fill='%23FFFFFF' stroke='%231F2A30' stroke-width='2'/%3E%3Cpath d='M11 12h10M11 17h10M11 22h6' stroke='%232B4A6F' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/app.css?v=4">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/pdf.css?v=6">
 </head>
 <body>
 <div id="app">
 
-<header class="top">
-  <div class="brand"><i class="orb"></i><b>PDF 工具箱</b></div>
-  <button class="tbtn" id="b-tools" data-ic="grid" title="工具清單" aria-label="工具清單"></button>
-  <button class="pill" id="b-open" title="開啟 PDF（Ctrl+O）"><span data-ic="open"></span>開啟 PDF</button>
-  <div class="sep"></div>
-  <div class="etools" id="etools" hidden>
-    <button class="tbtn" data-tool="sel" data-ic="cursor" title="選取、移動（V）"></button>
-    <button class="tbtn" data-tool="hl" data-ic="marker" title="螢光筆（H）"></button>
-    <button class="tbtn" data-tool="ul" data-ic="underline" title="底線（U）"></button>
-    <button class="tbtn" data-tool="so" data-ic="strike" title="刪除線（S）"></button>
-    <button class="tbtn" data-tool="ink" data-ic="pen" title="手繪（P）"></button>
-    <button class="tbtn" data-tool="rect" data-ic="square" title="方框（R）"></button>
-    <button class="tbtn" data-tool="arrow" data-ic="arrow" title="箭頭（A）"></button>
-    <button class="tbtn" data-tool="white" data-ic="eraser" title="塗白（W）：底下的內容會真正刪除"></button>
-    <button class="tbtn" data-tool="text" data-ic="type" title="加文字（T）"></button>
-    <button class="tbtn" data-tool="note" data-ic="note" title="便利貼（N）"></button>
-    <button class="tbtn" data-tool="img" data-ic="image" title="插入圖片（I）"></button>
-    <button class="tbtn" data-tool="fix" data-ic="fix" title="改字（E）：點一行字直接修改"></button>
-    <div class="sep"></div>
+<header class="site-hd">
+  <div class="site-hd-in">
+    <a class="site-name" href="./">PDF 工具箱</a>
+    <span class="t-aux">檔案在你的瀏覽器裡處理，不會上傳。</span>
   </div>
-  <div class="zoom" id="zoomgrp" hidden>
-    <button class="tbtn" id="z-out" data-ic="minus" title="縮小（−）"></button>
-    <button class="zv" id="z-val" title="切換符合寬度／整頁">100%</button>
-    <button class="tbtn" id="z-in" data-ic="plus" title="放大（＋）"></button>
-    <button class="tbtn" id="b-mode" data-ic="pages" title="切換成連續捲動"></button>
-    <div class="sep"></div>
-    <span class="pg"><input id="pg-in" type="number" min="1" value="1" aria-label="頁碼"><span id="pg-n">/ 1</span></span>
-    <div class="sep"></div>
-    <div class="search" id="search"><span data-ic="search"></span><input id="q" type="search" placeholder="搜尋文字" aria-label="搜尋文字"><span id="q-c"></span><button class="tbtn sm" id="q-p" data-ic="up" aria-label="上一個"></button><button class="tbtn sm" id="q-n" data-ic="down" aria-label="下一個"></button></div>
-  </div>
-  <div class="grow"></div>
-  <div class="undo" id="undogrp" hidden>
-    <button class="tbtn" id="b-undo" data-ic="undo" title="復原（Ctrl+Z）"></button>
-    <button class="tbtn" id="b-redo" data-ic="redo" title="重做（Ctrl+Y）"></button>
-    <div class="sep"></div>
-  </div>
-  <span class="docname" id="docname"></span>
-  <button class="tbtn" id="b-help" data-ic="help" title="教學導覽"></button>
 </header>
 
 <main class="ws" id="ws">
   <aside class="left" id="left">
-    <div class="lhead">工具</div>
-    <nav id="toollist"></nav>
-    <div class="lfoot">所有處理都在這台裝置上完成，檔案不會上傳。</div>
+    <h2 class="lhead">功能</h2>
+    <nav id="toollist" aria-label="功能"></nav>
+    <label class="toolsel"><span class="t-aux">功能</span><select class="inp" id="toolsel" aria-label="選擇功能"></select></label>
+    <div class="lfoot"><button class="btn-text" id="b-help">使用教學</button></div>
   </aside>
 
-  <section class="stage" id="stage">
-    <div class="empty" id="empty">
-      <div class="emptybox">
-        <span class="bigic" data-ic="file"></span>
-        <h2>把 PDF 拖曳到這裡</h2>
-        <p>或按上方「開啟 PDF」。一次選多個 PDF 會進入合併；選圖片會轉成 PDF。</p>
-        <button class="primary" id="b-open2"><span data-ic="open"></span>開啟 PDF</button>
+  <section class="center">
+    <div class="bar" id="bar">
+      <button class="btn" id="b-open">選擇 PDF</button>
+      <span class="docinfo t-aux" id="docinfo">尚未選擇檔案</span>
+      <div class="grp" id="zoomgrp" hidden>
+        <button class="btn ib" id="z-out" data-ic="minus" title="縮小" aria-label="縮小"></button>
+        <button class="btn zv" id="z-val" title="切換符合寬度／整頁">100%</button>
+        <button class="btn ib" id="z-in" data-ic="plus" title="放大" aria-label="放大"></button>
+        <button class="btn" id="b-mode" title="切換單頁／連續捲動">連續捲動</button>
+        <span class="pg"><input class="inp" id="pg-in" type="number" min="1" value="1" aria-label="頁碼"><span id="pg-n">/ 1</span></span>
+        <span class="search"><input class="inp" id="q" type="search" placeholder="搜尋文字" aria-label="搜尋文字"><button class="btn ib" id="q-p" data-ic="up" aria-label="上一個"></button><button class="btn ib" id="q-n" data-ic="down" aria-label="下一個"></button><span class="t-aux" id="q-c"></span></span>
+      </div>
+      <div class="grp" id="undogrp" hidden>
+        <button class="btn" id="b-undo" title="Ctrl+Z">復原</button>
+        <button class="btn" id="b-redo" title="Ctrl+Y">重做</button>
       </div>
     </div>
-    <div class="view" id="view" hidden></div>
-    <div class="grid" id="grid" hidden></div>
-    <div class="list" id="list" hidden></div>
-    <button class="navb" id="nav-p" data-ic="left" aria-label="上一頁" title="上一頁（←）" hidden></button><button class="navb" id="nav-n" data-ic="right" aria-label="下一頁" title="下一頁（→）" hidden></button>
-    <div class="hint" id="hint" hidden></div>
-    <div class="dropcover" id="dropcover"><div>放開以開啟</div></div>
+
+    <div class="stage" id="stage">
+      <div class="empty" id="empty">
+        <h1 class="t-page">選擇要處理的 PDF</h1>
+        <p class="t-desc">可以按下方按鈕，或把檔案拖曳到這裡。一次選多個 PDF 會進入合併；選圖片會轉成 PDF。</p>
+        <p><button class="btn btn-primary" id="b-open2">選擇 PDF</button></p>
+        <p class="t-aux samples" id="samples"></p>
+      </div>
+      <div class="view" id="view" hidden></div>
+      <div class="grid" id="grid" hidden></div>
+      <div class="list" id="list" hidden></div>
+      <button class="btn navb ib" id="nav-p" data-ic="left" aria-label="上一頁" title="上一頁（←）" hidden></button>
+      <button class="btn navb ib" id="nav-n" data-ic="right" aria-label="下一頁" title="下一頁（→）" hidden></button>
+      <div class="hint t-aux" id="hint" hidden></div>
+      <div class="dropcover" id="dropcover"><span>放開以開啟檔案</span></div>
+    </div>
+
+    <div class="strip" id="strip" hidden></div>
   </section>
 
-  <footer class="strip" id="strip" hidden></footer>
-
   <aside class="right" id="right">
-    <div class="phead"><h2 id="p-title"></h2><p id="p-desc"></p></div>
+    <div class="phead"><h2 class="t-item" id="p-title"></h2><p class="t-aux" id="p-desc"></p></div>
     <div class="pbody" id="pbody"></div>
     <div class="pfoot" id="pfoot">
-      <button class="primary wide" id="b-run"></button>
-      <div class="status" id="status" aria-live="polite"></div>
-      <div class="result" id="result" hidden></div>
+      <button class="btn btn-primary wide" id="b-run"></button>
+      <div class="state" id="state" data-s="empty" aria-live="polite"></div>
     </div>
   </aside>
 </main>
 </div>
 
-<div class="welcome" id="welcome" hidden>
-  <button class="tbtn wx" id="w-close" data-ic="x" aria-label="關閉"></button>
-  <div class="whero" id="w-hero"></div>
-  <div class="wside">
-    <div class="wlabel"><i class="orb"></i>PDF 工具箱</div>
-    <h1>在這裡處理你的 PDF</h1>
-    <p>選擇一個或多個 PDF。編輯、遮個資、合併分割、轉檔都在這台裝置上完成，檔案不會上傳。</p>
-    <button class="wopen" id="w-open"><span data-ic="open"></span>開啟你自己的 PDF</button>
-    <div class="wsub">或試試這些</div>
-    <div class="wsamples" id="w-samples"></div>
-  </div>
-</div>
+<div class="coach" id="coach" hidden><div class="ring" id="c-ring"></div><div class="card" id="c-card"><div class="t-aux" id="c-step"></div><p class="ctext" id="c-text"></p><div class="cacts"><button class="btn-text" id="c-skip">略過</button><button class="btn btn-primary" id="c-next">下一步</button></div></div></div>
 
-<div class="coach" id="coach" hidden><div class="ring" id="c-ring"></div><div class="card" id="c-card"><div class="cstep" id="c-step"></div><div class="ctext" id="c-text"></div><div class="cacts"><button id="c-skip">略過</button><button class="primary" id="c-next">下一步</button></div></div></div>
-
-<dialog id="dlg"><form method="dialog"><h3></h3><div class="body"></div><div class="acts"><button value="no" formnovalidate>取消</button><button value="ok" class="primary">確定</button></div></form></dialog>
+<dialog class="dlg" id="dlg"><form method="dialog"><h2 class="t-item"></h2><div class="body"></div><div class="acts"><button class="btn" value="no" formnovalidate>取消</button><button class="btn btn-primary" value="ok">確定</button></div></form></dialog>
 <input type="file" id="f-open" accept="application/pdf,.pdf,image/*" multiple hidden>
-<div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" role="status" hidden></div>
 
 <script src="lib/pdf-lib.min.js"></script>
 <script src="lib/pdf.min.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/Sortable.min.js"></script>
-<script src="js/core.js?v=4"></script>
-<script src="js/view.js?v=4"></script>
-<script src="js/edit.js?v=4"></script>
-<script src="js/redact.js?v=4"></script>
-<script src="js/tools.js?v=4"></script>
-<script src="js/shell.js?v=4"></script>
+<script src="js/core.js?v=6"></script>
+<script src="js/view.js?v=6"></script>
+<script src="js/edit.js?v=6"></script>
+<script src="js/redact.js?v=6"></script>
+<script src="js/tools.js?v=6"></script>
+<script src="js/shell.js?v=6"></script>
 </body>
 </html>

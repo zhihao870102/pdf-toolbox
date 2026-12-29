@@ -189,7 +189,7 @@ function setBox(v){R.box=v;const b=$('#r-box');if(b)b.setAttribute('aria-pressed
 /* ---------- 右側面板 ---------- */
 function panel(){
   return UI.sec('要找的項目',UI.sw('r-name','人名',true,'依標籤、稱謂、電話旁等線索判斷')+UI.sw('r-id','身分證字號',true)+UI.sw('r-phone','電話',true,'手機預設遮，市話預設不遮')+UI.sw('r-addr','地址',true,'保留到路名')+UI.sw('r-seal','紅色印章',true,'預設不遮，請自己點選')+UI.sw('r-ocr','掃描頁先做文字辨識',true))
-    +UI.sec('已知姓名',UI.fld('一行一個，會在全文比對（選填）','<textarea id="r-list" rows="3" placeholder="例如：陳美玲"></textarea>')+'<div class="btns"><button class="btn2" id="r-find">'+icon('search')+'開始尋找</button><button class="btn2" id="r-box" aria-pressed="false">'+icon('square')+'手動框選</button></div>')
+    +UI.sec('已知姓名',UI.fld('一行一個，會在全文比對（選填）','<textarea id="r-list" rows="3" placeholder="例如：陳美玲"></textarea>')+'<div class="btns"><button class="btn" id="r-find">'+icon('search')+'開始尋找</button><button class="btn" id="r-box" aria-pressed="false">'+icon('square')+'手動框選</button></div>')
     +UI.sec('找到的項目','<div id="r-sum"><p class="note" style="margin:0">按「開始尋找」。找到的項目會標在頁面上：黑塊＝會遮，斜線＝不遮，點一下切換。</p></div>')
     +UI.sec('遮法','<p class="note" style="margin:0">王曉明→王■明；兩個字遮第二個字；四個字遮中間兩個。身分證、手機留前 4 碼，地址留到路名。套用後被遮的文字會從檔案裡真正刪除。<br><b>自動判斷一定會有漏抓和誤判</b>，套用前請逐頁看過；手寫字請用「手動框選」。</p>');
 }
@@ -205,7 +205,7 @@ function mount(el){
 function list(){
   const el=$('#r-sum');if(!el||!R.found&&!R.cands.length)return;
   const by={};R.cands.forEach(c=>{const k=c.kind;by[k]=by[k]||[0,0];by[k][0]++;if(c.on)by[k][1]++});
-  el.innerHTML=R.cands.length?'<div class="stat">'+Object.entries(by).map(([k,[n,o]])=>'<span><i class="dot" style="background:'+COL[k]+'"></i>'+esc(KIND[k])+' <b>'+o+'/'+n+'</b></span>').join('')+'</div><div class="btns" style="margin-bottom:8px"><button class="btn2" data-all="1">全部遮</button><button class="btn2" data-all="0">全部不遮</button></div><div class="cl">'
+  el.innerHTML=R.cands.length?'<div class="stat">'+Object.entries(by).map(([k,[n,o]])=>'<span><i class="dot" style="background:'+COL[k]+'"></i>'+esc(KIND[k])+' <b>'+o+'/'+n+'</b></span>').join('')+'</div><div class="btns" style="margin-bottom:8px"><button class="btn" data-all="1">全部遮</button><button class="btn" data-all="0">全部不遮</button></div><div class="cl">'
     +R.cands.slice().sort((a,b)=>a.p-b.p||a.box[1]-b.box[1]).map(c=>'<label><input type="checkbox" data-id="'+c.id+'"'+(c.on?' checked':'')+'><span>'+esc(c.text)+'<small>第 '+(c.p+1)+' 頁・'+esc(c.src||KIND[c.kind])+(c.note?'・'+esc(c.note):'')+'</small></span></label>').join('')+'</div>'
     :'<p class="note" style="margin:0">沒有找到個資。可以用「手動框選」自己框。</p>';
 }
@@ -227,7 +227,7 @@ async function find(){
   R.cands=[...c,...R.data.flatMap((D,i)=>D.seals.map(b=>cand(i,'seal','紅色印章','印章',[b],[b],false,'印章整顆遮住；預設不遮'))),...manual];
   R.found=true;drawAll();list();setBox(false);
   const on=R.cands.filter(x=>x.on).length;
-  status('找到 '+R.cands.length+' 個，其中 '+on+' 個預設會遮。請逐頁確認。');
+  App.state('done','尋找完成','找到 '+R.cands.length+' 個，其中 '+on+' 個預設會遮。請逐頁確認後，按「套用遮罩並下載」。');
   if(R.cands.length){const f=R.cands.slice().sort((a,b)=>a.p-b.p)[0];View.go(f.p,f.box[1]-80)}
 }
 

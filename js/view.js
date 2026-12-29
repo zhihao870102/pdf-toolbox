@@ -62,7 +62,7 @@ function go(i,y=0,smooth=true){
   view.scrollTo({top:P.el.offsetTop-20+y*V.scale,behavior:smooth?'smooth':'auto'});setCur(i);
 }
 function applyMode(){
-  view.classList.toggle('single',single);$('#b-mode').setAttribute('aria-pressed',!single);$('#b-mode').title=single?'切換成連續捲動':'切換成單頁顯示';
+  view.classList.toggle('single',single);$('#b-mode').textContent=single?'連續捲動':'單頁顯示';$('#b-mode').title=single?'切換成連續捲動':'切換成單頁顯示';
   const k=V.cur;$$('.pw.cur',view).forEach(x=>x.classList.remove('cur'));V.cur=-1;setCur(Math.max(0,k));navBtns();
   if(single){render(V.pages[V.cur]);render(V.pages[V.cur+1])}
 }

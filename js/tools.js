@@ -34,9 +34,9 @@ const measure=(s,pt,w=500)=>{mctx.font=w+' '+pt+'px '+FONT;return mctx.measureTe
   new Sortable(grid,{animation:180,filter:'button',preventOnFilter:false,ghostClass:'ghost',delay:180,delayOnTouchOnly:true,onStart:snap,onEnd:()=>{O.pages=$$('.gc',grid).map(el=>O.pages.find(g=>g.i==el.dataset.i));draw()}});
   T.organize={id:'organize',group:'頁面',name:'頁面整理',sub:'重排、旋轉、刪除、擷取',icon:'layers',stage:'grid',btn:'輸出 PDF',
     desc:'拖曳縮圖調整順序；點一下選取，再批次旋轉或刪除。',
-    panel:()=>UI.sec('頁面','<div class="stat" id="o-cnt"></div><div class="btns"><button class="btn2" data-b="all">全選</button><button class="btn2" data-b="none">取消選取</button><button class="btn2" data-b="rev">順序反轉</button></div>')
-      +UI.sec('選取的頁面','<div class="btns"><button class="btn2" data-b="l">'+icon('rotl')+'左轉</button><button class="btn2" data-b="r">'+icon('rotr')+'右轉</button><button class="btn2" data-b="del">'+icon('trash')+'刪除</button></div>')
-      +UI.sec('輸出',UI.seg('o-only',[['0','全部頁面'],['1','只輸出選取頁']],'0')+'<div style="height:10px"></div><div class="btns"><button class="btn2" data-b="undo">'+icon('undo')+'復原</button></div>'),
+    panel:()=>UI.sec('頁面','<div class="stat" id="o-cnt"></div><div class="btns"><button class="btn" data-b="all">全選</button><button class="btn" data-b="none">取消選取</button><button class="btn" data-b="rev">順序反轉</button></div>')
+      +UI.sec('選取的頁面','<div class="btns"><button class="btn" data-b="l">'+icon('rotl')+'左轉</button><button class="btn" data-b="r">'+icon('rotr')+'右轉</button><button class="btn" data-b="del">'+icon('trash')+'刪除</button></div>')
+      +UI.sec('輸出',UI.seg('o-only',[['0','全部頁面'],['1','只輸出選取頁']],'0')+'<div style="height:10px"></div><div class="btns"><button class="btn" data-b="undo">'+icon('undo')+'復原</button></div>'),
     mount(el){wire(el);el.addEventListener('click',e=>{
       const b=e.target.closest('[data-b]');if(!b||!DOC.pdf)return;const a=b.dataset.b,sel=O.pages.filter(g=>g.sel);
       if(a==='undo'){if(O.hist.length)O.pages=JSON.parse(O.hist.pop());draw();return}
@@ -63,7 +63,7 @@ function fileList(kind){
   L.pick=()=>input.click();
   L.draw=()=>{
     const isImg=kind==='img';
-    el.innerHTML='<div class="listhead"><div><h3>'+(isImg?'要轉成 PDF 的圖片':'要合併的檔案')+'</h3><p>'+(L.files.length?'拖曳左邊的把手調整順序，由上到下':'還沒有檔案')+'</p></div><button class="btn2" data-a="add">'+icon('plus')+(isImg?'加入圖片':'加入 PDF')+'</button></div>'
+    el.innerHTML='<div class="listhead"><div><h3>'+(isImg?'要轉成 PDF 的圖片':'要合併的檔案')+'</h3><p>'+(L.files.length?'拖曳左邊的把手調整順序，由上到下':'還沒有檔案')+'</p></div><button class="btn" data-a="add">'+icon('plus')+(isImg?'加入圖片':'加入 PDF')+'</button></div>'
       +L.files.map((f,k)=>'<div class="li" data-id="'+f.id+'"><span class="h" title="拖曳排序">'+icon('handle')+'</span><div class="tn">'+(isImg?'<img alt="" src="'+f.url+'">':'')+'</div><div><b>'+(k+1)+'. '+esc(f.name)+'</b><small>'+(isImg?fmt(f.size):f.n+' 頁　'+fmt(f.bytes.length))+'</small>'+(isImg?'':'<input class="rg" type="text" placeholder="頁碼範圍，空白＝全部，例如 1-3,5" value="'+esc(f.range)+'" aria-label="頁碼範圍">')+'</div><div class="ops"><button class="tbtn sm" data-a="u" aria-label="上移">'+icon('up')+'</button><button class="tbtn sm" data-a="d" aria-label="下移">'+icon('down')+'</button><button class="tbtn sm" data-a="x" aria-label="移除">'+icon('x')+'</button></div></div>').join('');
     if(!isImg)L.files.forEach(async f=>{
       if(!f.thumb){try{const pdf=await pdfjsLib.getDocument({data:f.bytes.slice(),isEvalSupported:false,cMapUrl:LIB+'cmaps/',cMapPacked:true,password:f.pw}).promise;f.thumb=await renderPage(pdf,1,.25);pdf.destroy()}catch(e){return}}
@@ -99,7 +99,7 @@ function cloneCanvas(c){const n=document.createElement('canvas');n.width=c.width
   let seeded=-1;
   T.merge={id:'merge',group:'頁面',name:'合併',sub:'多個 PDF 合成一個',icon:'merge',stage:'list',needDoc:false,btn:'合併並下載',
     desc:'加入多個 PDF，拖曳調整順序；每個檔案可以只取部分頁面。',
-    panel:()=>UI.sec('檔案','<div class="stat" id="m-sum"></div><button class="btn2" id="m-add">'+icon('plus')+'加入 PDF</button>')+UI.sec('輸出',UI.fld('檔名','<input type="text" id="m-name" value="合併檔">')),
+    panel:()=>UI.sec('檔案','<div class="stat" id="m-sum"></div><button class="btn" id="m-add">'+icon('plus')+'加入 PDF</button>')+UI.sec('輸出',UI.fld('檔名','<input type="text" id="m-name" value="合併檔">')),
     mount(el){$('#m-add').onclick=L.pick;L.onchange()},
     async enter(){if(DOC.pdf&&seeded!==DOC.ver){seeded=DOC.ver;if(!L.files.some(f=>f.bytes===DOC.bytes)){try{const doc=await libDoc();L.files.unshift({id:++L.id,name:DOC.name,bytes:DOC.bytes,pw:DOC.pw,doc,n:doc.getPageCount(),range:''})}catch(e){}}}L.draw()},
     addFiles:files=>L.add(files),
@@ -329,7 +329,7 @@ T.toimg={id:'toimg',group:'轉換',name:'轉圖片',sub:'PNG 或 JPG',icon:'phot
   L.onchange=()=>{const el=$('#i-sum');if(el)el.innerHTML='<span>圖片 <b>'+L.files.length+'</b> 張</span>'};
   T.img2pdf={id:'img2pdf',group:'轉換',name:'圖片轉 PDF',sub:'JPG、PNG 依序組成',icon:'photos',stage:'list',needDoc:false,btn:'轉成 PDF',
     desc:'加入圖片並排好順序，一張圖一頁。',
-    panel:()=>UI.sec('圖片','<div class="stat" id="i-sum"></div><button class="btn2" id="i-add">'+icon('plus')+'加入圖片</button>')
+    panel:()=>UI.sec('圖片','<div class="stat" id="i-sum"></div><button class="btn" id="i-add">'+icon('plus')+'加入圖片</button>')
       +UI.sec('頁面',UI.seg('i-size',[['a4','A4 自動'],['a4p','A4 直'],['a4l','A4 橫'],['fit','原尺寸']],'a4')+'<div style="height:10px"></div>'+UI.slider('i-mar','邊界',0,30,10,1,' mm'))
       +UI.sec('輸出',UI.fld('檔名','<input type="text" id="i-name" value="圖片合併">')),
     mount(el){wire(el);$('#i-add').onclick=L.pick;L.onchange()},enter(){L.draw()},addFiles:files=>L.add(files),
