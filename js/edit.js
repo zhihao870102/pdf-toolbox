@@ -260,7 +260,7 @@ async function run(){
 on('doc',()=>{E.items=[];E.hist=[];E.fut=[];E.sel=null;E.lines={};changed()});
 App.pendingEdits=()=>E.items.length;
 App.TOOLS.edit={id:'edit',group:'檢視',name:'檢視與編輯',sub:'標註、改字、塗白',icon:'eye',stage:'view',btn:'儲存並下載',
-  desc:'在右側選工具，直接在頁面上標註、塗白或改字。',panel,mount,overlay,down,move,up,dbl,
+  desc:'先選工具，再直接在頁面上標註、塗白或改字。',panel,mount,overlay,down,move,up,dbl,
   enter(){setTool(E.tool);changed()},
   leave(){select(null)},
   run};
