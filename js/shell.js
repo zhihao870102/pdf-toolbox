@@ -64,7 +64,6 @@ App.openFile=openFile;
 on('doc',()=>{
   $('#docname').textContent=DOC.name;$('#docname').title=DOC.name;$('#docmeta').textContent=DOC.n+' 頁・'+fmt(DOC.bytes.length);$('#b-open').textContent='更換檔案';
   if(T[App.cur].stage==='list')select('edit');else select(App.cur);
-  maybeTour();
 });
 /* 拖曳 */
 let dragN=0;
@@ -97,7 +96,6 @@ const STEPS=[
   ['#right','右邊調整目前功能的設定。編輯時，標註和改字的工具也在這裡。'],
   ['#pfoot','最後按這個按鈕。完成後會自動下載，也可以「在工作區開啟結果」，接著用別的功能。']];
 let step=0;
-function maybeTour(){let seen=null;try{seen=localStorage.getItem('pdftb-tour')}catch(e){}if(!seen)setTimeout(()=>tour(0),400)}
 const visible=el=>el&&!el.hidden&&el.offsetWidth>0&&getComputedStyle(el).display!=='none';
 function tour(k){
   const co=$('#coach');step=k;const s=STEPS[k];
@@ -106,7 +104,7 @@ function tour(k){
   el.scrollIntoView({block:'nearest'});
   co.hidden=false;const r=el.getBoundingClientRect(),ring=$('#c-ring'),card=$('#c-card');
   Object.assign(ring.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px'});
-  $('#c-step').textContent='使用教學 '+(k+1)+' / '+STEPS.length;$('#c-text').textContent=s[1];$('#c-next').textContent=k===STEPS.length-1?'完成':'下一步';
+  $('#c-step').textContent='教學 '+(k+1)+' / '+STEPS.length;$('#c-text').textContent=s[1];$('#c-next').textContent=k===STEPS.length-1?'完成':'下一步';
   const cw=Math.min(320,innerWidth-32),ch=card.offsetHeight||160;card.style.width=cw+'px';
   let x=r.right+16,y=r.top;
   if(x+cw>innerWidth-16)x=r.left-cw-16;

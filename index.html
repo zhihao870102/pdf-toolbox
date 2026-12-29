@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=13">
-<link rel="stylesheet" href="css/pdf.css?v=13">
+<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/pdf.css?v=14">
 </head>
 <body>
 <div id="app">
@@ -19,7 +19,8 @@
 <header class="site-hd">
   <div class="site-hd-in">
     <a class="site-name" href="./">PDF 工具</a>
-    <span class="t-aux">檔案在你的瀏覽器裡處理，不會上傳。</span>
+    <span class="t-aux">檔案<span class="wide">在你的瀏覽器裡處理，</span>不會上傳。</span>
+    <button type="button" class="hd-help" id="b-help">教學</button>
   </div>
 </header>
 
@@ -34,7 +35,6 @@
     <h2 class="lhead">功能</h2>
     <nav id="toollist" aria-label="功能"></nav>
     <label class="toolsel"><span class="t-aux">功能</span><select class="inp" id="toolsel" aria-label="選擇功能"></select></label>
-    <div class="lfoot"><button class="btn-text" id="b-help">使用教學</button></div>
   </aside>
 
   <section class="center">
@@ -88,11 +88,11 @@
 <script src="lib/pdf.min.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/Sortable.min.js"></script>
-<script src="js/core.js?v=13"></script>
-<script src="js/view.js?v=13"></script>
-<script src="js/edit.js?v=13"></script>
-<script src="js/redact.js?v=13"></script>
-<script src="js/tools.js?v=13"></script>
-<script src="js/shell.js?v=13"></script>
+<script src="js/core.js?v=14"></script>
+<script src="js/view.js?v=14"></script>
+<script src="js/edit.js?v=14"></script>
+<script src="js/redact.js?v=14"></script>
+<script src="js/tools.js?v=14"></script>
+<script src="js/shell.js?v=14"></script>
 </body>
 </html>
