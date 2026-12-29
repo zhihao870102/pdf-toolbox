@@ -253,7 +253,5 @@ dialog.dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
 .etools button{gap:4px}
 .etools kbd{min-width:16px}
 
-/* 頁首：滿版的工作畫面，站名對齊左欄 */
-.site-hd-in{max-width:none;padding:var(--sp-1) var(--sp-2);justify-content:flex-start;flex-wrap:nowrap}
-.site-hd .site-name{white-space:nowrap}
+.site-hd-in{justify-content:flex-start;flex-wrap:nowrap}
 @media (max-width:700px){.site-hd .wide{display:none}}
