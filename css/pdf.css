@@ -255,3 +255,4 @@ dialog.dlg .row2{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-2)}
 
 .site-hd-in{justify-content:flex-start;flex-wrap:nowrap}
 @media (max-width:700px){.site-hd .wide{display:none}}
+@media (max-width:480px){.site-hd-in{column-gap:8px}.site-hd .hd-help{padding:0 8px}.site-hd .hd-help+.hd-help{margin-left:-8px}}
