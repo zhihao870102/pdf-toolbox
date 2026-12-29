@@ -138,6 +138,7 @@ async function search(){
 function hit(k){
   if(!V.hits.length)return;const old=V.hits[V.hi];V.hi=(k+V.hits.length)%V.hits.length;const h=V.hits[V.hi];
   if(old)draw(V.pages[old.p]);draw(V.pages[h.p]);$('#q-c').textContent=(V.hi+1)+'/'+V.hits.length;
+  if(single){go(h.p,h.b[1]);return}
   const P=V.pages[h.p];view.scrollTo({top:P.el.offsetTop+h.b[1]*V.scale-view.clientHeight/3,behavior:'smooth'});
 }
 $('#q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if($('#q').value.trim()===lastQ&&V.hits.length)hit(V.hi+(e.shiftKey?-1:1));else search()}else if(e.key==='Escape'){$('#q').value='';search()}});
