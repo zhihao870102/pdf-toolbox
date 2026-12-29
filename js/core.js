@@ -132,8 +132,8 @@ async function openPdf(bytes,name){
   for(;;){
     try{pdf=await pdfjsLib.getDocument({data:bytes.slice(),password:pw,isEvalSupported:false,cMapUrl:LIB+'cmaps/',cMapPacked:true,standardFontDataUrl:LIB+'standard_fonts/'}).promise;break}
     catch(e){
-      if(e&&e.name==='PasswordException'){pw=await askPassword(name,again);again=true;if(pw==null)throw new Error('已取消開啟「'+name+'」。');continue}
-      throw new Error('無法讀取「'+name+'」：'+(e.message||e));
+      if(e&&e.name==='PasswordException'){pw=await askPassword(name,again);again=true;if(pw==null)throw new Error('沒有輸入密碼，所以沒有開啟「'+name+'」。知道密碼後再選擇一次檔案。');continue}
+      throw new Error('無法讀取「'+name+'」'+(e&&e.name==='InvalidPDFException'?'，檔案可能損壞或不是 PDF。請先用其他軟體確認打得開，再重新選擇。':'：'+(e.message||e)+' 請重新整理後再試一次。'));
     }
   }
   return{pdf,pw};

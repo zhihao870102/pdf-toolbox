@@ -58,7 +58,7 @@ async function openFile(file,name,force){
   if(!force&&App.pendingEdits()&&!(await ask('要開啟新的檔案嗎？','<p class="t-desc" style="margin:0">目前的編輯還沒存檔，開啟新檔案後會消失。</p>',{ok:'開啟新檔案'})))return;
   status('讀取檔案');
   try{const bytes=file instanceof Uint8Array?file:new Uint8Array(await file.arrayBuffer());await openBytes(bytes,name||file.name)}
-  catch(e){status(e.message+' 請確認檔案沒有損壞，再重新選擇一次。','err')}
+  catch(e){status(e.message,'err')}
 }
 App.openFile=openFile;
 on('doc',()=>{
