@@ -101,7 +101,7 @@ function toast(t,ms=2600){const el=$('#toast');el.textContent=t;el.hidden=false;
 const MIME={pdf:'application/pdf',zip:'application/zip',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',png:'image/png',jpg:'image/jpeg'};
 function download(name,data){
   const blob=data instanceof Blob?data:new Blob([data],{type:MIME[name.split('.').pop()]||'application/octet-stream'});
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();window.countUse?.('PDF 工具：下載');
   setTimeout(()=>URL.revokeObjectURL(a.href),120000);
 }
 
