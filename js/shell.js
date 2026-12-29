@@ -51,7 +51,7 @@ async function take(files){
   if(!pdfs.length&&imgs.length){select('img2pdf');T.img2pdf.addFiles(imgs);return}
   if(!pdfs.length){status('這些檔案不是 PDF 或圖片。請選擇 .pdf，或 JPG、PNG 圖片。','err');return}
   if(pdfs.length>1){if(App.cur!=='merge')select('merge');await T.merge.addFiles(pdfs);return}
-  if(App.cur==='merge'&&DOC.pdf){await T.merge.addFiles(pdfs);return}
+  if(App.cur==='merge'){await T.merge.addFiles(pdfs);return}
   await openFile(pdfs[0]);
 }
 async function openFile(file,name,force){
