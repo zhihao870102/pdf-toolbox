@@ -10,8 +10,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@400;500&display=swap">
-<link rel="stylesheet" href="css/site.css?v=8">
-<link rel="stylesheet" href="css/pdf.css?v=8">
+<link rel="stylesheet" href="css/site.css?v=9">
+<link rel="stylesheet" href="css/pdf.css?v=9">
 </head>
 <body>
 <div id="app">
@@ -43,13 +43,9 @@
         <button class="btn ib" id="z-out" data-ic="minus" title="縮小" aria-label="縮小"></button>
         <button class="btn zv" id="z-val" title="切換符合寬度／整頁">100%</button>
         <button class="btn ib" id="z-in" data-ic="plus" title="放大" aria-label="放大"></button>
-        <button class="btn" id="b-mode" title="切換單頁／連續捲動">連續捲動</button>
+        <button class="btn" id="b-mode" title="切換單頁／連續捲動"><span data-ic="pages"></span><span class="bt">連續捲動</span></button>
         <span class="pg"><input class="inp" id="pg-in" type="number" min="1" value="1" aria-label="頁碼"><span id="pg-n">/ 1</span></span>
         <span class="search"><input class="inp" id="q" type="search" placeholder="搜尋文字" aria-label="搜尋文字"><button class="btn ib" id="q-p" data-ic="up" aria-label="上一個" title="上一個（Shift+Enter）" hidden></button><button class="btn ib" id="q-n" data-ic="down" aria-label="下一個" title="下一個（Enter）" hidden></button><span class="t-aux" id="q-c"></span></span>
-      </div>
-      <div class="grp" id="undogrp" hidden>
-        <button class="btn ib" id="b-undo" data-ic="undo" title="復原（Ctrl+Z）" aria-label="復原"></button>
-        <button class="btn ib" id="b-redo" data-ic="redo" title="重做（Ctrl+Y）" aria-label="重做"></button>
       </div>
     </div>
 
@@ -92,11 +88,11 @@
 <script src="lib/pdf.min.js"></script>
 <script src="lib/jszip.min.js"></script>
 <script src="lib/Sortable.min.js"></script>
-<script src="js/core.js?v=8"></script>
-<script src="js/view.js?v=8"></script>
-<script src="js/edit.js?v=8"></script>
-<script src="js/redact.js?v=8"></script>
-<script src="js/tools.js?v=8"></script>
-<script src="js/shell.js?v=8"></script>
+<script src="js/core.js?v=9"></script>
+<script src="js/view.js?v=9"></script>
+<script src="js/edit.js?v=9"></script>
+<script src="js/redact.js?v=9"></script>
+<script src="js/tools.js?v=9"></script>
+<script src="js/shell.js?v=9"></script>
 </body>
 </html>
