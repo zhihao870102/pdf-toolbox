@@ -11,7 +11,7 @@ App.hint=()=>{};
 App.idle=()=>{
   const t=T[App.cur];if(!t)return;
   $('#b-run').disabled=t.needDoc!==false&&!DOC.pdf;
-  if(t.needDoc!==false&&!DOC.pdf)state('empty','尚未選擇檔案','先在中間選擇 PDF，或把檔案拖曳進來。');
+  if(t.needDoc!==false&&!DOC.pdf)state('empty','尚未選擇檔案','先按「選擇 PDF」'+(matchMedia('(pointer:coarse)').matches?'。':'，或把檔案拖曳進來。'));
   else if(t.stage==='list')state('empty','尚未開始','加入檔案、排好順序後，按「'+t.btn+'」。');
   else state('empty','尚未開始','設定好後按「'+t.btn+'」，完成後會自動下載。');
 };
