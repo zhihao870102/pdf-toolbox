@@ -5,9 +5,10 @@ const {$,$$,esc,icon,DOC,on,UI,wire,ask,status,result,needDoc,muOpen,mu,stem,LIB
 const {drawP,drawAll,tmp,setPE}=View;
 const E={items:[],hist:[],fut:[],tool:'sel',sel:null,imgs:{},id:0,lines:{},color:'#e5484d',lw:2,fs:14};
 const PE={sel:'none',hl:'none',ul:'none',so:'none',ink:'draw',rect:'draw',arrow:'draw',white:'draw',text:'click',note:'click',img:'click',fix:'click'};
+const TOUCH=matchMedia('(pointer:coarse)').matches;
 const HINT={
-  sel:'可以選取、複製文字。點一下加上去的物件可拖曳移動，Delete 刪除，連點兩下修改文字。',
-  hl:'用滑鼠選取文字，放開就加上螢光。',ul:'選取文字，放開就加上底線。',so:'選取文字，放開就加上刪除線。',
+  sel:TOUCH?'可以選取、複製文字。點一下加上去的物件可拖曳移動，連點兩下修改文字；要刪除，按下面「已加上的項目」的垃圾桶。':'可以選取、複製文字。點一下加上去的物件可拖曳移動，Delete 刪除，連點兩下修改文字。',
+  hl:'選取文字，放開就加上螢光。',ul:'選取文字，放開就加上底線。',so:'選取文字，放開就加上刪除線。',
   ink:'按住拖曳手繪。',rect:'拖曳畫出方框。',arrow:'從起點拖曳到箭頭指的位置。',
   white:'框出要塗白的範圍。存檔時底下的文字和圖片會真正刪除。',
   text:'在頁面上點一下要放文字的位置。',note:'點一下要貼便利貼的位置。',img:'點一下要放圖片的位置。',
@@ -187,7 +188,7 @@ function panel(){
     +UI.sec('樣式','<div class="swatches" id="e-sw">'+COLORS.map(c=>'<button type="button" style="background:'+c+'" data-c="'+c+'" aria-label="顏色 '+c+'" aria-pressed="'+(c===E.color)+'"></button>').join('')+'<input type="color" id="e-cc" value="'+E.color+'" aria-label="自訂顏色"></div><div style="height:10px"></div>'
     +UI.slider('e-lw','線條粗細',1,8,E.lw,1,'')+UI.slider('e-fs','文字字級',6,48,E.fs,1,''))
     +UI.sec('已加上的項目','<div id="e-list"></div>')
-    +UI.sec('說明','<p class="note" style="margin:0">「塗白」和「改字」存檔時會把底下原本的內容真正刪掉。標註（螢光、手繪、方框、便利貼）是一般 PDF 註解，別的軟體也能看到和修改。<br><br>工具旁的字母是快速鍵；Ctrl+Z 復原、Delete 刪除選取的物件。</p>');
+    +UI.sec('說明','<p class="note" style="margin:0">「塗白」和「改字」存檔時會把底下原本的內容真正刪掉。標註（螢光、手繪、方框、便利貼）是一般 PDF 註解，別的軟體也能看到和修改。<span class="mouse"><br><br>工具旁的字母是快速鍵；Ctrl+Z 復原、Delete 刪除選取的物件。</span></p>');
 }
 function mount(el){
   $('#b-undo').onclick=()=>restore(E.hist,E.fut);$('#b-redo').onclick=()=>restore(E.fut,E.hist);changed();
